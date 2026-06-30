@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens (mirrored from tailwind.config.ts for raw CSS)
+   ============================================================ */
+:root {
+  --navy-900: #0a1a2f;
+  --navy-800: #102844;
+  --navy-700: #16395e;
+  --teal-600: #0e7c7b;
+  --teal-400: #3fb0ac;
+  --leaf-600: #2e7d52;
+  --leaf-700: #1f5c3a;
+  --gold-500: #b68a3e;
+  --gold-400: #c9a24b;
+  --ink-900: #14202b;
+  --ink-500: #5b6b78;
+  --paper-100: #fbfaf6;
+  --paper-200: #f4f1e8;
+  --paper-300: #ece7da;
+
+  --edge: 1320px;
+  --ease-lux: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-100);
+  color: var(--ink-900);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--navy-900);
+  color: var(--paper-100);
+}
+
+/* ----- Lenis smooth scroll (official recommended CSS) ----- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ----- Scrollbar ----- */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper-200);
+}
+::-webkit-scrollbar-thumb {
+  background: #c6bda6;
+  border-radius: 999px;
+  border: 3px solid var(--paper-200);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-500);
+}
+
+/* ============================================================
+   Reusable component layer — shared by every section so the
+   parallel-built components stay visually consistent.
+   ============================================================ */
+@layer components {
+  .container-edge {
+    @apply mx-auto w-full max-w-edge px-6 md:px-10 lg:px-14;
+  }
+
+  /* Eyebrow pill that precedes every major heading */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white/60
+      px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-eyebrow text-ink-500 backdrop-blur;
+  }
+  .eyebrow-dark {
+    @apply border-white/15 bg-white/5 text-paper-200/80;
+  }
+  .eyebrow-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-gold-500;
+  }
+
+  /* Display + section headings */
+  .h-display {
+    @apply font-serif font-light leading-[0.98] tracking-[-0.02em];
+  }
+  .h-section {
+    @apply font-serif text-4xl font-light leading-[1.04] tracking-[-0.015em] sm:text-5xl lg:text-[3.4rem];
+  }
+
+  /* Double-bezel card: outer machined shell + inner core */
+  .card-shell {
+    @apply rounded-4xl border border-ink-900/[0.06] bg-white/50 p-1.5 shadow-soft backdrop-blur-sm;
+  }
+  .card-core {
+    @apply rounded-[calc(2rem-0.375rem)] bg-paper-100 shadow-inset ring-1 ring-ink-900/[0.04];
+  }
+  .card-shell-dark {
+    @apply rounded-4xl border border-white/10 bg-white/[0.04] p-1.5;
+  }
+  .card-core-dark {
+    @apply rounded-[calc(2rem-0.375rem)] bg-navy-800 shadow-inset-dark ring-1 ring-white/[0.06];
+  }
+
+  .hairline {
+    @apply border-ink-900/10;
+  }
+
+  /* Restrained glassmorphism — used for floating chrome (nav, contact bar,
+     tooltips, modals) where a frosted layer adds depth without gimmick. */
+  .glass {
+    @apply border border-white/15 bg-white/10 backdrop-blur-xl;
+  }
+  .glass-dark {
+    @apply border border-white/10 bg-navy-950/60 backdrop-blur-xl;
+  }
+  .glass-panel {
+    @apply border border-white/15 bg-white/[0.06] backdrop-blur-2xl shadow-soft;
+  }
+
+  /* Base button surfaces (MagneticButton wraps these) */
+  .btn-base {
+    @apply inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-medium
+      transition-all duration-500 ease-lux active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn-base bg-navy-900 text-paper-100 hover:bg-navy-800;
+  }
+  .btn-gold {
+    @apply btn-base bg-gold-500 text-navy-900 hover:bg-gold-400;
+  }
+  .btn-ghost {
+    @apply btn-base border border-ink-900/15 bg-transparent text-ink-900 hover:border-ink-900/30 hover:bg-white/50;
+  }
+  .btn-ghost-light {
+    @apply btn-base border border-white/25 bg-white/[0.04] text-paper-100 hover:border-white/50 hover:bg-white/10;
+  }
+  /* The nested "button-in-button" trailing icon circle */
+  .btn-icon {
+    @apply flex h-8 w-8 items-center justify-center rounded-full transition-transform duration-500 ease-lux
+      group-hover:translate-x-0.5 group-hover:-translate-y-px;
+  }
+
+  .link-underline {
+    @apply relative inline-block after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full
+      after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500
+      after:ease-lux hover:after:origin-left hover:after:scale-x-100;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Mask used for staggered text reveals */
+  .clip-text-reveal {
+    clip-path: inset(0 0 100% 0);
+  }
+  .bg-grid-navy {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .bg-grid-ink {
+    background-image: linear-gradient(rgba(10, 26, 47, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10, 26, 47, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+/* ============================================================
+   Fixed film-grain overlay (self-contained SVG turbulence).
+   pointer-events-none, never on scrolling content.
+   ============================================================ */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Preloader route line — draws itself in once on mount (no JS needed). */
+@keyframes qbc-route-draw {
+  from {
+    stroke-dashoffset: 480;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.route-draw {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  animation: qbc-route-draw 1.3s cubic-bezier(0.32, 0.72, 0, 1) 0.2s forwards;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
